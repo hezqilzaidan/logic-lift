@@ -1,0 +1,383 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens. Colour carries meaning only: rose = critical, amber = warning or debt,
+ * emerald = safe or verified, neutral = everything else. The "-ink" variants are the same hues
+ * darkened (or lightened in dark mode) until small text on the soft background stays readable.
+ */
+:root {
+  color-scheme: light;
+  --canvas: #ffffff;
+  --band: #fafafa;
+  --panel: #f8fafc;
+  --subtle: #f4f4f5;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --ink: #09090b;
+  --ink-2: #52525b;
+  --ink-3: #71717a;
+  --primary: #18181b;
+  --primary-fg: #ffffff;
+  --critical: #e11d48;
+  --critical-soft: #fff1f2;
+  --critical-ink: #be123c;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --warning-ink: #b45309;
+  --safe: #059669;
+  --safe-soft: #ecfdf5;
+  --safe-ink: #047857;
+  --code-string: #047857;
+  --code-number: #b45309;
+  --grid-dot: #d4d4d8;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #09090b;
+  --band: #111113;
+  --panel: #111113;
+  --subtle: #1c1c1f;
+  --line: #27272a;
+  --line-strong: #3f3f46;
+  --ink: #fafafa;
+  --ink-2: #a1a1aa;
+  --ink-3: #8e8e99;
+  --primary: #fafafa;
+  --primary-fg: #18181b;
+  --critical: #fb7185;
+  --critical-soft: #2b1219;
+  --critical-ink: #fda4af;
+  --warning: #f59e0b;
+  --warning-soft: #2a1e09;
+  --warning-ink: #fcd34d;
+  --safe: #34d399;
+  --safe-soft: #0b2a1f;
+  --safe-ink: #6ee7b7;
+  --code-string: #6ee7b7;
+  --code-number: #fcd34d;
+  --grid-dot: #3f3f46;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--line-strong);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* ---- code ---------------------------------------------------------------------------------------- */
+
+.tok-keyword {
+  font-weight: 600;
+}
+
+.tok-string {
+  color: var(--code-string);
+}
+
+.tok-number {
+  color: var(--code-number);
+}
+
+.tok-comment {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.tok-variable {
+  color: var(--ink-2);
+}
+
+.tok-markup {
+  color: var(--ink-3);
+}
+
+.code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 20px;
+  font-variant-ligatures: none;
+  tab-size: 4;
+}
+
+/* ---- dependency map ------------------------------------------------------------------------------ */
+
+/* The library reads these before its own "-default" values, so they hold in both themes. */
+.react-flow {
+  --xy-background-color: var(--canvas);
+  --xy-background-pattern-color: var(--grid-dot);
+  --xy-edge-stroke: var(--line-strong);
+  --xy-controls-button-background-color: var(--canvas);
+  --xy-controls-button-background-color-hover: var(--subtle);
+  --xy-controls-button-color: var(--ink-2);
+  --xy-controls-button-color-hover: var(--ink);
+  --xy-controls-button-border-color: var(--line);
+  --xy-controls-box-shadow: none;
+  --xy-attribution-background-color: transparent;
+}
+
+.react-flow__controls {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.react-flow__attribution a {
+  color: var(--ink-3);
+}
+
+.react-flow .react-flow__node.selectable:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---- landing -------------------------------------------------------------------------------------- */
+
+@keyframes landing-fade {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.landing-fade {
+  animation: landing-fade 180ms ease-out;
+}
+
+/* Terminal replay block cursor */
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  animation: terminal-blink 1.1s steps(1) infinite;
+}
+
+/* Critical-path edge dash flow */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.edge-critical-dash {
+  animation: flow-dash 1.4s linear infinite;
+}
+
+/* Hero architectural grid, masked to fade at the edges */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Elliptical fade so the grid dissolves cleanly toward the edges and bottom */
+.hero-mask {
+  -webkit-mask-image: radial-gradient(ellipse 82% 68% at 50% 34%, #000 0%, transparent 82%);
+  mask-image: radial-gradient(ellipse 82% 68% at 50% 34%, #000 0%, transparent 82%);
+}
+
+/* Light sections: faint dot-grid micro-texture behind the content */
+.band-dots {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .band-dots {
+  background-image: radial-gradient(rgba(250, 250, 250, 0.05) 1px, transparent 1px);
+}
+
+/* Midnight bands: layered navy depth + ultra-fine hairline grid atmosphere */
+.dark-depth {
+  background-image: radial-gradient(120% 100% at 50% 0%, #0b1224 0%, #070b14 100%);
+}
+
+.dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 0%, transparent 80%);
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 0%, transparent 80%);
+}
+
+/* Lenis smooth-scroll scaffolding (Landing Page only) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Capability marquee: slow infinite drift, pauses on hover */
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Live Diff active-tab progress bar (auto-advances every 7s) */
+@keyframes tab-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.tab-progress {
+  width: 0%;
+  animation: tab-progress 7s linear forwards;
+}
+
+.group:hover .tab-progress {
+  animation-play-state: paused;
+}
+
+/* Faint white dot-matrix inside the royal-blue metric card */
+.metric-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: 9px 9px;
+}
+
+/* Oversized footer wordmark, vertically faded */
+.watermark-mask {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+}
+
+/* ---- motion -------------------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- print: the readiness report on paper, always in the light palette --------------------------- */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root,
+  .dark {
+    color-scheme: light;
+    --canvas: #ffffff;
+    --panel: #ffffff;
+    --subtle: #f4f4f5;
+    --line: #d4d4d8;
+    --line-strong: #a1a1aa;
+    --ink: #09090b;
+    --ink-2: #3f3f46;
+    --ink-3: #52525b;
+    --primary: #18181b;
+    --primary-fg: #ffffff;
+    --critical: #e11d48;
+    --critical-soft: #fff1f2;
+    --critical-ink: #be123c;
+    --warning: #d97706;
+    --warning-soft: #fffbeb;
+    --warning-ink: #b45309;
+    --safe: #059669;
+    --safe-soft: #ecfdf5;
+    --safe-ink: #047857;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-flow {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .print-keep {
+    break-inside: avoid;
+  }
+}
